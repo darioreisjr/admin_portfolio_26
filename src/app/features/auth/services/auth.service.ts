@@ -13,10 +13,10 @@ export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
 
-  readonly isAuthenticated = signal<boolean>(!!sessionStorage.getItem(TOKEN_KEY));
+  readonly isAuthenticated = signal<boolean>(!!localStorage.getItem(TOKEN_KEY));
 
   getToken(): string | null {
-    return sessionStorage.getItem(TOKEN_KEY);
+    return localStorage.getItem(TOKEN_KEY);
   }
 
   login(payload: LoginPayload): Observable<LoginResponse> {
@@ -24,14 +24,14 @@ export class AuthService {
       .post<LoginResponse>(`${environment.apiBaseUrl}/auth/login`, payload)
       .pipe(
         tap((res) => {
-          sessionStorage.setItem(TOKEN_KEY, res.data.token);
+          localStorage.setItem(TOKEN_KEY, res.data.accessToken);
           this.isAuthenticated.set(true);
         })
       );
   }
 
   logout(): void {
-    sessionStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(TOKEN_KEY);
     this.isAuthenticated.set(false);
     this.router.navigate(['/login']);
   }

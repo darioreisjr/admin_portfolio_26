@@ -12,7 +12,13 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
     catchError((error) => {
       if (error?.status === HttpStatusCode.Unauthorized) {
         if (authService.isAuthenticated()) {
-          authService.logout();
+          messageService.add({
+            severity: 'warn',
+            summary: 'Sessão expirada',
+            detail: 'Sua sessão expirou. Faça login novamente.',
+            life: 4000,
+          });
+          setTimeout(() => authService.logout(), 1500);
         }
         return throwError(() => error);
       }

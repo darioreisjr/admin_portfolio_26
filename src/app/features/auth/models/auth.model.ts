@@ -5,7 +5,9 @@ export interface LoginPayload {
 
 export interface LoginResponse {
   data: {
-    token: string;
+    accessToken: string;
+    tokenType: string;
+    expiresIn: number;
   };
   meta: {
     timestamp: string;
